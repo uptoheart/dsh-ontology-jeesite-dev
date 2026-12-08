@@ -1,0 +1,94 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/uptoheart/ontology-jeesite-dev/main/schemas/mu-ui-model.schema.json",
+  "title": "MU UI 模型",
+  "type": "object",
+  "required": ["application", "screens"],
+  "properties": {
+    "model_type": { "const": "UI" },
+    "version": { "type": "string" },
+    "domain": { "type": "string" },
+    "application": {
+      "type": "object",
+      "description": "menuRoot 只在承载共享根菜单的域（如 ctrl）声明；其余域可省略",
+      "properties": {
+        "menuRoot": {
+          "type": "object",
+          "required": ["menuCode", "menuName", "parentCode"],
+          "properties": {
+            "menuCode": { "type": "string" },
+            "menuName": { "type": "string" },
+            "parentCode": { "type": ["string", "integer"] },
+            "menuHref": { "type": "string" },
+            "menuIcon": { "type": "string" },
+            "treeSort": { "type": "integer" },
+            "isShow": { "type": ["string", "integer"] }
+          },
+          "additionalProperties": true
+        },
+        "menus": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/menu" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "screens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["screenId", "name"],
+        "properties": {
+          "screenId": { "type": "string" },
+          "name": { "type": "string" },
+          "screenType": { "type": "string" },
+          "layout": { "type": "string" },
+          "menuBinding": { "enum": ["NONE", "MENU"] },
+          "boundMenuRef": { "type": "string" },
+          "bindReason": { "type": "string" },
+          "elements": { "type": "array" },
+          "actionPoints": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["behaviorRef"],
+              "properties": {
+                "id": { "type": "string" },
+                "label": { "type": "string" },
+                "behaviorRef": { "type": "string", "description": "必须存在于同域 M2" },
+                "elementRef": { "type": "string" }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "definitions": {
+    "menu": {
+      "type": "object",
+      "required": ["menuCode", "menuName", "parentCode", "menuType"],
+      "properties": {
+        "menuCode": { "type": "string", "description": "全局唯一" },
+        "menuName": { "type": "string" },
+        "parentCode": { "type": ["string", "integer"] },
+        "menuType": { "enum": ["1", "2", 1, 2], "description": "1菜单 2权限" },
+        "menuHref": { "type": "string" },
+        "component": { "type": "string" },
+        "screenRef": { "type": "string" },
+        "permission": { "type": "string" },
+        "menuIcon": { "type": "string" },
+        "treeSort": { "type": "integer" },
+        "isShow": { "type": ["string", "integer"] },
+        "status": { "type": ["string", "integer"], "enum": ["0", "2", 0, 2] },
+        "children": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/menu" }
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

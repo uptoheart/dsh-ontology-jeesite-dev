@@ -1,0 +1,7 @@
+# dsh-ontology-jeesite-dev bundle layer.
+#
+# 依赖 dsh-ontology 底座（套件/本体/图谱）与 DSH 工具运行时。
+# 提供：多工程管理 + 轻量开发面板 + jeesite-* 工具（七模型校验/门禁/代码生成）。
+- insert:
+    - id: dsh-ontology-jeesite-dev
+      name: dsh-ontology-jeesite-dev

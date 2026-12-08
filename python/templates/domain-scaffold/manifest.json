@@ -1,0 +1,15 @@
+{
+  "domain": "{{L3}}",
+  "domain_prefix": "{{L1}}_{{L2}}_{{L3}}",
+  "source_prd": "../prd/{{域}}-需求规格说明书-V1.md",
+  "model_files": {
+    "M1": "m1-{{L3}}-object-model.yaml",
+    "M2": "m2-{{L3}}-behavior-model.yaml",
+    "M3": "m3-{{L3}}-rule-model.yaml",
+    "M5": "m5-{{L3}}-actor-model.yaml",
+    "M6": "m6-{{L3}}-flow-model.yaml",
+    "M7": "m7-{{L3}}-report-model.yaml",
+    "MU": "mu-{{L3}}-ui-model.yaml"
+  },
+  "note": "prd-map-{域}.json 由 check_prd_coverage 使用，记录 PRD 功能/规则/角色到模型元素的映射"
+}

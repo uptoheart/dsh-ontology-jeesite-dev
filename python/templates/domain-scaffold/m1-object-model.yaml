@@ -1,0 +1,22 @@
+# 新域骨架：复制到 docs/ontology/ 并重命名（m1-{域}-object-model.yaml 等）
+# 注意：tableName 必须显式声明，禁止依赖推导；父子外键列名不同时用 parentRefColumn
+model_type: OBJECT
+version: '2.1'
+domain: "{{域中文名}}"
+domain_prefix: "{{L1}}_{{L2}}_{{L3}}"
+dictionaries: []
+aggregates:
+- id: AGG-{{ENTITY}}-001
+  name: "{{聚合根中文名}}"
+  alias: "{{AggregateAlias}}"
+  aggregateType: AGGREGATE_ROOT
+  lifecycle:
+  - 启用
+  - 停用
+  attributes:
+  - name: "{{codeAttr}}"
+    label: "{{编码}}"
+    type: String
+    required: true
+    unique: true
+  entities: []

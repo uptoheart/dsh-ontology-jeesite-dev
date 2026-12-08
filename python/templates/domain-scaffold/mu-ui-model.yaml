@@ -1,0 +1,27 @@
+model_type: UI
+version: '1.0'
+domain: "{{域中文名}}"
+application:
+  # menuRoot 只在承载共享根菜单的域声明；其余域省略
+  menus:
+  - menuCode: "{{permPrefix}}_{{实体}}"
+    menuName: "{{菜单名}}"
+    parentCode: "{{父菜单，共享根为 budget}}"
+    menuType: "1"
+    menuHref: "/{{module}}/{{实体}}"
+    component: "{{module}}/{{实体}}/index"
+    screenRef: frm{{Entity}}List
+    permission: "{{permPrefix}}:{{实体}}:view"
+    treeSort: 10
+    isShow: "1"
+    status: "2"
+screens:
+- screenId: frm{{Entity}}List
+  name: "{{实体}}管理"
+  screenType: LIST
+  layout: "{{布局说明}}"
+  elements: []
+  actionPoints:
+  - id: ap{{Entity}}Save
+    label: 保存
+    behaviorRef: "{{Entity}}_Save"

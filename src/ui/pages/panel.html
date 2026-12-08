@@ -1,0 +1,72 @@
+<div class="card">
+  <div class="card-head">
+    <span>工程</span>
+    <span class="spacer"></span>
+    <select id="projectSelect" title="当前 JeeSite 工程（每个工程可绑定不同的本体套件与模块）"></select>
+    <button class="btn" id="btnRefresh">刷新</button>
+    <button class="btn primary" id="btnNew">＋ 新建工程</button>
+  </div>
+  <div class="card-body" id="newForm" style="display:none">
+    <div class="row">
+      <label class="field">工程名称<input type="text" id="newName" placeholder="如 budget"></label>
+      <label class="field" style="flex:1">工程目录<input type="text" id="newPath" class="grow" placeholder="D:\work\budget"></label>
+    </div>
+    <div class="row">
+      <label class="field">绑定本体套件<select id="newSuite"></select></label>
+      <label class="field">表前缀 L1<input type="text" id="newL1" placeholder="app"></label>
+      <label class="field">表前缀 L2<input type="text" id="newL2" placeholder="bud"></label>
+      <label class="field">模块编码<input type="text" id="newModules" placeholder="budget（逗号分隔）"></label>
+    </div>
+    <div class="row">
+      <button class="btn primary" id="btnCreate">创建并初始化</button>
+      <button class="btn" id="btnCancel">取消</button>
+      <span class="hint">初始化会拷贝七模型模板与目录骨架；指定套件时同时生成七模型草稿。</span>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="statusCard" style="display:none">
+  <div class="card-head">
+    <span id="statusTitle">工程状态</span>
+    <span class="spacer"></span>
+    <button class="btn" id="btnDelete">移除工程</button>
+  </div>
+  <div class="card-body">
+    <div class="kpis" id="kpis"></div>
+    <div class="row" style="margin-top:12px" id="stageRow"></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <span>开发动作</span>
+    <span class="spacer"></span>
+    <label class="field" style="flex-direction:row;align-items:center;gap:6px">域
+      <select id="domainSelect" style="min-width:150px"><option value="">全部域</option></select>
+    </label>
+  </div>
+  <div class="card-body">
+    <div class="row">
+      <button class="btn" data-action="validate">结构校验</button>
+      <button class="btn" data-action="check">一致性门禁</button>
+      <button class="btn" data-action="doctor">工程体检</button>
+      <button class="btn" data-gen="ddl">生成 DDL</button>
+      <button class="btn" data-gen="entity">生成 Entity</button>
+      <button class="btn" data-gen="menu">生成菜单</button>
+      <button class="btn" data-gen="graph">生成关系图</button>
+      <button class="btn primary" data-action="import">导入本体七模型</button>
+    </div>
+    <p class="hint">生成 Entity 前需先生成 DDL；导入本体会按所选套件覆盖对应域的模型文件。</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <span>执行输出</span>
+    <span class="spacer"></span>
+    <button class="btn" id="btnClear">清空</button>
+  </div>
+  <div class="card-body tight">
+    <pre class="terminal" id="terminal">等待操作…</pre>
+  </div>
+</div>

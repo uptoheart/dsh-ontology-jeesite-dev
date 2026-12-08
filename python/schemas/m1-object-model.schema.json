@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/uptoheart/ontology-jeesite-dev/main/schemas/m1-object-model.schema.json",
+  "title": "M1 对象模型",
+  "type": "object",
+  "required": ["domain_prefix", "aggregates"],
+  "properties": {
+    "model_type": { "const": "OBJECT" },
+    "version": { "type": "string" },
+    "domain": { "type": "string" },
+    "domain_prefix": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(_[a-z][a-z0-9]*){1,3}$",
+      "description": "物理表前缀，如 fin_bud_ctrl；表名 = 本前缀 + _ + tableName"
+    },
+    "dictionaries": { "type": "array" },
+    "aggregates": {
+      "type": "array",
+      "description": "可为空（纯查询域不建表）",
+      "items": { "$ref": "#/definitions/aggregate" }
+    }
+  },
+  "definitions": {
+    "aggregate": {
+      "type": "object",
+      "required": ["id", "alias", "tableName"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "alias": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z0-9]*$",
+          "description": "英文类名（PascalCase）"
+        },
+        "tableName": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$",
+          "description": "表名后缀，不含 domain_prefix。必须显式声明，禁止依赖推导"
+        },
+        "aggregateType": { "enum": ["AGGREGATE_ROOT", "ENTITY"] },
+        "aggregate_associations": {
+          "type": "array",
+          "description": "跨聚合关联。字段名固定为 aggregate_associations，禁止缩写为 associations"
+        },
+        "attributes": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/attribute" }
+        },
+        "entities": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/subEntity" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "subEntity": {
+      "type": "object",
+      "description": "子实体：独立成表，无聚合根 id，但必须有 alias 与 tableName",
+      "required": ["alias", "tableName"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "alias": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
+        "tableName": { "type": "string", "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$" },
+        "parentRefColumn": {
+          "type": "string",
+          "description": "父外键物理列名，缺省为 <父alias snake>_id"
+        },
+        "attributes": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/attribute" }
+        },
+        "entities": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/subEntity" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "attribute": {
+      "type": "object",
+      "required": ["name", "type"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[a-z][A-Za-z0-9]*$" },
+        "label": { "type": "string" },
+        "type": {
+          "enum": ["String", "Integer", "Decimal", "DateTime", "Boolean", "Enum",
+                   "AggregateRootRef", "DictionaryRef"]
+        },
+        "required": { "type": "boolean" },
+        "unique": { "type": "boolean" },
+        "maxLength": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": true
+    }
+  }
+}

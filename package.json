@@ -1,0 +1,51 @@
+{
+    "name": "dsh-ontology-jeesite-dev",
+    "version": "1.0.0",
+    "description": "DSH-Ontology-JeeSiteDev — 本体驱动的 JeeSite 代码生成（七模型 / DDL / Entity / 菜单 / 多工程）。",
+    "license": "MIT",
+    "type": "module",
+    "main": "./dist/index.js",
+    "exports": {
+        ".": "./dist/index.js",
+        "./client": "./dist/client.js",
+        "./package.json": "./package.json"
+    },
+    "files": [
+        "dist",
+        "python",
+        "cordis.patch.yml"
+    ],
+    "dsh": {
+        "bundle": {
+            "patch": "./cordis.patch.yml",
+            "menus": [
+                {
+                    "id": "dsh-ontology-jeesite-dev",
+                    "label": "JeeSite 开发",
+                    "icon": "code",
+                    "action": "open-jeesite-panel"
+                }
+            ]
+        },
+        "client": {
+            "inject": [],
+            "platform": "web"
+        }
+    },
+    "scripts": {
+        "build": "tsc -p tsconfig.json && node scripts/wrap-client.mjs && node scripts/build-ui.mjs",
+        "typecheck": "tsc -p tsconfig.json --noEmit"
+    },
+    "dependencies": {
+        "@deepseek-ai/dsh-tools": "0.1.7-rc.2",
+        "dsh-ontology": "file:../dsh-ontology"
+    },
+    "peerDependencies": {
+        "@deepseek-ai/cordis": "^4.0.2"
+    },
+    "devDependencies": {
+        "@deepseek-ai/cordis": "^4.0.2",
+        "@types/node": "^22.10.0",
+        "typescript": "^5.6.0"
+    }
+}

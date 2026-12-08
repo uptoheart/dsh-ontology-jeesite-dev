@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/uptoheart/ontology-jeesite-dev/main/schemas/m2-behavior-model.schema.json",
+  "title": "M2 行为模型",
+  "type": "object",
+  "required": ["behaviors"],
+  "properties": {
+    "model_type": { "const": "BEHAVIOR" },
+    "version": { "type": "string" },
+    "domain": { "type": "string" },
+    "behaviors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "ownerEntity", "triggerType"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]*$" },
+          "name": { "type": "string" },
+          "ownerEntity": { "type": "string" },
+          "behaviorType": { "enum": ["COMMAND", "QUERY", "SYSTEM"] },
+          "triggerType": {
+            "enum": ["USER_ACTION", "SYSTEM_ACTION", "SYSTEM"],
+            "description": "USER_ACTION 必须被至少一个 MU actionPoint 引用"
+          },
+          "preconditions": { "type": "array" },
+          "postconditions": { "type": "array" },
+          "appliedRules": { "type": "array", "items": { "type": "string" } },
+          "requiredPermissions": { "type": "array", "items": { "type": "string" } },
+          "syncTriggers": { "type": "array" }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

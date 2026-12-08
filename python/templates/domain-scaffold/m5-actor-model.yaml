@@ -1,0 +1,22 @@
+model_type: ACTOR
+version: '1.0'
+domain: "{{域中文名}}"
+actors: []
+roles:
+- roleId: ROLE-ADMIN
+  name: "{{域}}管理员"
+  roleType: "{{业务域}}"
+  permissions:
+  - permCode: "{{permPrefix}}:{{实体}}:view"
+    name: "{{实体}}查看"
+    type: MENU
+  - permCode: "{{permPrefix}}:{{实体}}:edit"
+    name: "{{实体}}维护"
+    type: BUTTON
+- roleId: ROLE-AUDITOR
+  name: "{{域}}审计员"
+  roleType: "{{业务域}}"
+  permissions:
+  - permCode: "{{permPrefix}}:{{实体}}:view"
+    name: "{{实体}}查看"
+    type: MENU

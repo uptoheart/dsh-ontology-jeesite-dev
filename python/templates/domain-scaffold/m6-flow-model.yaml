@@ -1,0 +1,18 @@
+model_type: FLOW
+version: '1.0'
+domain: "{{域中文名}}"
+flows:
+- id: FLOW-{{ENTITY}}-001
+  name: "{{流程名称}}"
+  flowType: COLLABORATION
+  description: "{{流程说明}}"
+  businessObjectRefs: []
+  roleRefs:
+  - ROLE-ADMIN
+  trigger: {}
+  preconditions: []
+  postconditions: []
+  startActivity: "{{起始活动}}"
+  endActivities:
+  - "{{结束活动}}"
+  activities: []

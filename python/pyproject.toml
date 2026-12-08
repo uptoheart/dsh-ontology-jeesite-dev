@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ontology-jeesite-dev"
+version = "1.0.0"
+description = "本体驱动开发工具链：七模型 YAML → DDL / JeeSite Entity / 菜单权限 SQL"
+requires-python = ">=3.8"
+dependencies = [
+    "PyYAML>=6.0",
+    "jsonschema>=4.0",
+]
+
+[project.scripts]
+odo = "odo.cli:main"
+
+[tool.setuptools]
+packages = ["odo", "odo.model", "odo.gen", "odo.check", "odo.mcp"]

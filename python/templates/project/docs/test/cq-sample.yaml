@@ -1,0 +1,33 @@
+# 能力问题（CQ）模板 —— 复制为 docs/test/cq-{域}.yaml 后填写
+# 每条 CQ 必须是「业务方要问的问题」+「可从模型验证的断言」；写不出 assert 的问题不算验证。
+# 运行：odo check --cq --domain {域}
+domain: sample
+questions:
+  - id: CQ-01
+    question: 一个{聚合根}可以关联多少个{子对象}？
+    assert:
+      model: m1
+      source: aggregate_associations
+      where: {sourceAggregate: AGG-XXX-001}
+      field: cardinality
+      op: in
+      value: ["0..N", "1..N"]
+
+  - id: CQ-02
+    question: 规则 {RULE-ID} 的错误码是否已登记并符合号段？
+    assert:
+      model: m3
+      where: {id: RULE-ID}
+      field: errorCode
+      op: regex
+      value: "^91000\\d{4}$"
+
+  - id: CQ-03
+    question: 流程 {FLOW-ID} 是否以活动 A09 成功结束？
+    assert:
+      model: m6
+      source: flows
+      where: {id: FLOW-ID}
+      field: endActivities
+      op: contains
+      value: A09

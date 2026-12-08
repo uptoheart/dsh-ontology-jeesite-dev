@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JeeSite 本体驱动开发</title>
+<style>
+/* @include: css/core.css */
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="logo">⌘</span>
+    <span>JeeSite 本体驱动开发</span>
+    <span class="version">v1.0</span>
+  </div>
+  <div class="spacer"></div>
+  <div class="env-pill" id="envPill" title="Python 与 odo 引擎状态">环境检测中…</div>
+</header>
+
+<main>
+<!-- @include: pages/panel.html -->
+</main>
+
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* @include: scripts/core.js */
+/* @include: scripts/panel.js */
+/* @include: scripts/main.js */
+</script>
+
+</body>
+</html>

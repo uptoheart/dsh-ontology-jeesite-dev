@@ -1,0 +1,14 @@
+model_type: RULE
+version: '1.0'
+domain: "{{域中文名}}"
+rules:
+- id: RULE-{{ENTITY}}-REQUIRED
+  name: "{{必填校验}}"
+  ruleType: VALIDATION
+  description: "{{业务上必须成立的事实}}"
+  inputParams: []
+  outputType: Boolean
+  expression: "{{条件表达式}}"
+  reusedBy:
+  - "{{Entity}}_Save"
+  version: '1.0'

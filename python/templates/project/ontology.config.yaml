@@ -1,0 +1,26 @@
+# odo 项目配置 —— 引擎从这里读取全部路径与命名，不接受任何硬编码。
+# 升级工具包只需 pip install -U ontology-jeesite-dev，本文件与模型文件保持不变。
+engine_version: "1.0.0"
+methodology_version: "2.1"
+
+project:
+  name: {{PROJECT_NAME}}
+  l1: {{L1}}
+  l2: {{L2}}
+  # 写入 js_sys_menu.module_codes 的模块标识；缺省取 name
+  module_code: {{PROJECT_NAME}}
+  module_root: com.jeesite.modules.{{PROJECT_NAME}}
+  backend_java: code/backend/src/main/java
+  frontend_views: code/frontend/packages/{{PROJECT_NAME}}/views
+  ddl_dir: code/db/mysql
+  ontology_dir: docs/ontology
+  prd_dir: docs/prd
+  design_dir: docs/design
+  inputs_dir: docs/inputs
+  # CQ（能力问题）断言文件目录：cq-{域}.yaml
+  test_dir: docs/test
+  # 留空则不执行 JeeSite 同步；填写真实工程路径后 sync 才可用
+  jeesite_target: ""
+
+# 域声明可选：省略时自动扫描 docs/ontology/m1-*-object-model.yaml。
+domains: {}

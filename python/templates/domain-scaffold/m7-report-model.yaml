@@ -1,0 +1,14 @@
+model_type: REPORT
+version: '1.0'
+domain: "{{域中文名}}"
+query_reports:
+- id: REP-{{ENTITY}}-LIST
+  name: "{{实体}}列表查询"
+  alias: "{{Entity}}List"
+  objectType: LIST_QUERY
+  description: "{{查询说明}}"
+  behaviorRef: "{{Entity}}_Search"
+  sourceObjects: []
+  parameters: []
+  resultColumns: []
+  filters: []
