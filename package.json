@@ -34,6 +34,8 @@
     },
     "scripts": {
         "build": "tsc -p tsconfig.json && node scripts/wrap-client.mjs && node scripts/build-ui.mjs",
+        "plugin:install": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install-plugin.ps1",
+        "plugin:uninstall": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/uninstall-plugin.ps1",
         "typecheck": "tsc -p tsconfig.json --noEmit"
     },
     "dependencies": {
